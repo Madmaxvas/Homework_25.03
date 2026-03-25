@@ -1,34 +1,27 @@
 #include <cstddef>
 
-template< class T >
-T* merge(const T* a, const std::size_t sa, const T* b, const std::size_t sb, T* c)
-{
-  std::size_t i = 0;
-  std::size_t j = 0;
-  std::size_t k = 0;
+template <class T>
+T* merge(const T* a, std::size_t sa, const T* b, std::size_t sb, T* c) {
+    if (c == nullptr) return nullptr;
 
-  while (i < sa && j < sb) {
-    if (a[i] < b[j]) {
-      c[k] = a[i];
-      i = i + 1;
-    } else {
-      c[k] = b[j];
-      j = j + 1;
+    std::size_t i = 0, j = 0, k = 0;
+    try {
+        while (i < sa && j < sb) {
+            // Выбор меньшего
+            if (b[j] < a[i]) {
+                c[k++] = b[j++]; // Копирование
+            } else {
+                c[k++] = a[i++];
+            }
+        }
+
+        // Докопирование остатков
+        while (i < sa) c[k++] = a[i++];
+        while (j < sb) c[k++] = b[j++];
+        
+    } catch (...) {
+        // объекты в c в валидном состоянии.
+        throw;
     }
-    k = k + 1;
-  }
-
-  while (i < sa) {
-    c[k] = a[i];
-    i = i + 1;
-    k = k + 1;
-  }
-
-  while (j < sb) {
-    c[k] = b[j];
-    j = j + 1;
-    k = k + 1;
-  }
-
-  return c + k;
+    return c + k;
 }
